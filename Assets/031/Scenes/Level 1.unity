@@ -7821,6 +7821,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1086877239990151818, guid: 75eed48336ac6fe448ea387f61cadd14, type: 3}
+      propertyPath: jumpCut
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 3135544491908160073, guid: 75eed48336ac6fe448ea387f61cadd14, type: 3}
       propertyPath: limits.Array.data[0].x
       value: -24

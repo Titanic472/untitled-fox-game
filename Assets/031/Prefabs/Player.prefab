@@ -145,7 +145,7 @@ MonoBehaviour:
   jumpForce: 17.6
   coyoteTime: 0.15
   jumpBufferTime: 0.12
-  jumpCut: 0.5
+  jumpCut: 0.2
 --- !u!95 &9067211761657023835
 Animator:
   serializedVersion: 7

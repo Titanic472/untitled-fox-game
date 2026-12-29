@@ -158,6 +158,7 @@ MonoBehaviour:
   range: 5
   duration: 1.8
   riseTime: 0
+  fallTime: 0
   cooldown: 2.4
   initialDelay: 1
   automatic: 1

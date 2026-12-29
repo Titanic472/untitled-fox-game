@@ -102,7 +102,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c0948e8c1614566833e423462dcda5f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game031.CeilingDrip
   initialDelay: 0
   interval: 4
@@ -112,4 +112,4 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   impact: {fileID: 8300000, guid: 0158c43cf05d4305b583fc9e20323bdf, type: 3}
-  volume: 0.65
+  volume: 0.1

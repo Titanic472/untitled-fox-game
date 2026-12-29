@@ -18,10 +18,12 @@ namespace Game031
         [Header("Eruption")]
         [Tooltip("Length from the mouth along local +Y, in tiles at unit scale.")]
         [SerializeField, Min(0.01f)] private float range = 5f;
-        [Tooltip("Total active seconds, including the rise.")]
+        [Tooltip("Active seconds including rise, excluding lingering droplets.")]
         [SerializeField, Min(0.01f)] private float duration = 1.8f;
         [Tooltip("Seconds to reach full length. Zero gives an instant jet.")]
         [SerializeField, Min(0f)] private float riseTime;
+        [Tooltip("Remaining particle lifetime after shutoff, randomized by ±30%. Zero clears the jet immediately.")]
+        [SerializeField, Min(0f)] private float fallTime;
         [Tooltip("Seconds from the end of one eruption until the next.")]
         [SerializeField, Min(0f)] private float cooldown = 2.4f;
         [Tooltip("Time until the first automatic eruption. Erupt() ignores the wait.")]
@@ -37,6 +39,12 @@ namespace Game031
         [SerializeField] private float mouthY = 0.3125f;
         [SerializeField, Min(0.01f)] private float width = 0.5f;
         [SerializeField] private bool drawGizmo = true;
+
+        [Header("Optional lift")]
+        [Tooltip("Child platform with its pivot at the bottom of the slab.")]
+        [SerializeField] private Transform platform;
+        [Tooltip("Extra time to lower the platform before cooldown starts.")]
+        [SerializeField, Min(0.1f)] private float descentTime = 1.6f;
 
         private BoxCollider2D hitbox;
         private VentParticles particles;
@@ -68,6 +76,7 @@ namespace Game031
         private void OnDisable()
         {
             active = false;
+            if (platform) platform.localPosition = Vector3.up * mouthY;
             if (hitbox) hitbox.enabled = false;
             if (stream) stream.Clear();
             particles?.ClearSpray();
@@ -82,6 +91,7 @@ namespace Game031
         public void Erupt()
         {
             if (!Application.IsPlaying(gameObject) || !isActiveAndEnabled || particles == null) return;
+            if (platform && active) return;
             active = true;
             pressureRising = riseTime > 0f;
             elapsed = 0f;
@@ -106,8 +116,15 @@ namespace Game031
             elapsed += Time.fixedDeltaTime;
             if (elapsed + TimeTolerance >= duration && reachedTip)
             {
+                if (platform && elapsed < duration + descentTime - TimeTolerance)
+                {
+                    SetLength(Mathf.SmoothStep(range, 0f, (elapsed - duration) / descentTime));
+                    return;
+                }
                 active = false;
+                if (platform) platform.localPosition = Vector3.up * mouthY;
                 hitbox.enabled = false;
+                particles.Release(fallTime);
                 stream.Clear(false);
                 // A manual eruption must not consume a pending long initial delay.
                 wait = Mathf.Max(wait, cooldown);
@@ -115,12 +132,13 @@ namespace Game031
                 return;
             }
 
-            float length = elapsed + TimeTolerance >= riseTime ? range : range * elapsed / riseTime;
-            SetLength(length);
+            float fraction = elapsed + TimeTolerance >= riseTime ? 1f : elapsed / riseTime;
+            SetLength(platform ? Mathf.SmoothStep(0f, range, fraction) : range * fraction);
         }
 
         private void SetLength(float length)
         {
+            if (platform) platform.localPosition = Vector3.up * (mouthY + length);
             if (length <= 0f)
             {
                 hitbox.enabled = false;

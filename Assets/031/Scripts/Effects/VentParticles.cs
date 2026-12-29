@@ -99,7 +99,7 @@ namespace Game031
             main.simulationSpace = ParticleSystemSimulationSpace.World;
             main.gravitySource = ParticleSystemGravitySource.Physics2D;
             main.gravityModifier = 1.65f;
-            main.maxParticles = 160;
+            main.maxParticles = 160 + Capacity;
             var emission = ps.emission;
             emission.enabled = false;
             var shape = ps.shape;
@@ -115,6 +115,31 @@ namespace Game031
         }
 
         private float Next() => (float)random.NextDouble();
+
+        internal void Release(float lifetime)
+        {
+            if (lifetime <= 0f) return;
+
+            // Transfer the last live frame into the independent gravity simulation.
+            // The next jet or warning can then start without clearing these drops.
+            Transform origin = system.transform;
+            for (int i = 0; i < count; i++)
+            {
+                if (Next() >= 0.8f) continue;
+                var particle = buffer[i];
+                Vector3 size = particle.startSize3D;
+                Vector3 velocity = origin.TransformDirection(
+                    (Next() - 0.5f) * 3.6f, speed * (0.35f + Next() * 0.65f), 0f);
+                spray.Emit(new ParticleSystem.EmitParams
+                {
+                    position = origin.TransformPoint(particle.position),
+                    velocity = velocity,
+                    startSize = Mathf.Clamp(Mathf.Min(size.x, size.y), Pixel, 4f * Pixel),
+                    startColor = particle.startColor,
+                    startLifetime = lifetime * (0.7f + Next() * 0.6f)
+                }, 1);
+            }
+        }
 
         private void EmitSpray(float mouth, float width, float length)
         {

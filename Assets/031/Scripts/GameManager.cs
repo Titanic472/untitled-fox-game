@@ -15,7 +15,7 @@ namespace Game031
         public const int maxKeysNumber = 3;
         public bool keysCompleted => keysFound >= maxKeysNumber;
 
-        private const int StartingLives = 3;
+        private const int StartingLives = 5;
         private int livesNumber = StartingLives;
         private int keysFound;
         private int score;
@@ -75,20 +75,20 @@ namespace Game031
 
         internal static void ResetSession()
         {
-            if (instance) instance.livesNumber = StartingLives;
+            if (instance)
+            {
+                instance.livesNumber = StartingLives;
+                instance.elapsed = 0f;
+            }
             PlayerController.ClearReturnPoints();
         }
 
         private void BeginLevel()
         {
-            // Health and the respawn checkpoint belong to the session.
+            // Health, elapsed time and the respawn checkpoint belong to the session.
             score = killsNumber = keysFound = 0;
-            elapsed = 0f;
-            hud.ResetKeys();
-            hud.SetScore(score);
-            hud.SetKills(killsNumber);
-            hud.SetHealth(livesNumber);
-            hud.SetTime(0);
+            hud.SetHealth(livesNumber, immediate: true);
+            hud.SetTime((int)elapsed);
             InGame();
         }
 
@@ -125,7 +125,7 @@ namespace Game031
 
         public void AddLives(int lives)
         {
-            livesNumber += lives;
+            livesNumber = Mathf.Clamp(livesNumber + lives, 0, FullHealth);
             hud.SetHealth(livesNumber);
         }
 
@@ -141,19 +141,15 @@ namespace Game031
             return false;
         }
 
-        public void AddKeys(Color keyColor)
+        public void AddKeys()
         {
             if (keysCompleted) return;
-            hud.ShowKey(keysFound++, keyColor);
+            keysFound++;
         }
 
-        public void AddPoints(int points)
-        {
-            score += points;
-            hud.SetScore(score);
-        }
+        public void AddPoints(int points) => score += points;
 
-        public void addKill() => hud.SetKills(++killsNumber);
+        public void addKill() => killsNumber++;
 
         public void LevelCompleted()
         {

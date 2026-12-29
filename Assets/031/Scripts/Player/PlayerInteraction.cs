@@ -29,9 +29,9 @@ namespace Game031
             else if (other.CompareTag("Key"))
             {
                 other.gameObject.SetActive(false);
-                game.AddKeys(other.TryGetComponent(out SpriteRenderer key) ? key.color : Color.white);
+                game.AddKeys();
             }
-            else if (other.CompareTag("Heart"))
+            else if (other.CompareTag("Heart") && game.Health < game.FullHealth)
             {
                 other.gameObject.SetActive(false);
                 game.AddLives(1);

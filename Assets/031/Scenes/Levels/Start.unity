@@ -3748,9 +3748,9 @@ Tilemap:
   - first: {x: -22, y: 9, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 19
-      m_TileSpriteIndex: 19
-      m_TileMatrixIndex: 0
+      m_TileIndex: 34
+      m_TileSpriteIndex: 28
+      m_TileMatrixIndex: 1
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
@@ -3818,8 +3818,8 @@ Tilemap:
   - first: {x: -22, y: 10, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 19
-      m_TileSpriteIndex: 19
+      m_TileIndex: 22
+      m_TileSpriteIndex: 34
       m_TileMatrixIndex: 1
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -3865,13 +3865,13 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 2
-    m_Data: {fileID: 11400000, guid: 90b06948062892347a26c3afa72951bf, type: 2}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 23
     m_Data: {fileID: 11400000, guid: bc7100067128a804ba0788c2bd3c8eb1, type: 2}
   - m_RefCount: 15
     m_Data: {fileID: 11400000, guid: 9500d90f5f5c4cb4482b34d6ecb6ddb9, type: 2}
-  - m_RefCount: 1
+  - m_RefCount: 2
     m_Data: {fileID: 11400000, guid: 12e847a2b14a5374186f0f3aac83255c, type: 2}
   - m_RefCount: 0
     m_Data: {fileID: 0}
@@ -3895,8 +3895,8 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 597df03829553284aa6ea98e86665068, type: 2}
   - m_RefCount: 14
     m_Data: {fileID: 11400000, guid: a0579aab6fd20f9459f8b56a1e345bc8, type: 2}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: a04accb42c034a04da4007577ecd2aa9, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 0
     m_Data: {fileID: 0}
@@ -3936,8 +3936,8 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 2
-    m_Data: {fileID: -563843908, guid: dca542fb1e0c2004194dff7873155ad0, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 23
     m_Data: {fileID: 6732870910531023, guid: dca542fb1e0c2004194dff7873155ad0, type: 3}
   - m_RefCount: 15
@@ -3954,8 +3954,8 @@ Tilemap:
     m_Data: {fileID: -1385786070971223102, guid: dca542fb1e0c2004194dff7873155ad0, type: 3}
   - m_RefCount: 2
     m_Data: {fileID: -1762573714345474896, guid: dca542fb1e0c2004194dff7873155ad0, type: 3}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: -4909924010071155561, guid: dca542fb1e0c2004194dff7873155ad0, type: 3}
   - m_RefCount: 2
     m_Data: {fileID: 11442893378838041, guid: dca542fb1e0c2004194dff7873155ad0, type: 3}
   - m_RefCount: 2
@@ -3966,10 +3966,10 @@ Tilemap:
     m_Data: {fileID: -6923900727490736670, guid: dca542fb1e0c2004194dff7873155ad0, type: 3}
   - m_RefCount: 14
     m_Data: {fileID: 5043307788359985916, guid: dca542fb1e0c2004194dff7873155ad0, type: 3}
-  - m_RefCount: 1
+  - m_RefCount: 2
     m_Data: {fileID: 1510392478064077718, guid: dca542fb1e0c2004194dff7873155ad0, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 312
+  - m_RefCount: 311
     m_Data:
       e00: 1
       e01: 0
@@ -3987,7 +3987,7 @@ Tilemap:
       e31: 0
       e32: 0
       e33: 1
-  - m_RefCount: 8
+  - m_RefCount: 9
     m_Data:
       e00: 0
       e01: -1
@@ -4166,12 +4166,12 @@ CompositeCollider2D:
         Y: 84375000
       - X: -220000000
         Y: 90000000
-      - X: -214375008
+      - X: -213750000
         Y: 90000000
       - X: -210000000
-        Y: 94375000
+        Y: 95000000
       - X: -210000000
-        Y: 105625000
+        Y: 107500000
       - X: -214375008
         Y: 110000000
       - X: -280000000
@@ -4189,65 +4189,7 @@ CompositeCollider2D:
       - X: 210000000
         Y: -90000000
   m_CompositePaths:
-    m_Paths:
-    - - {x: 4.001, y: -8.766686}
-      - {x: 4.001, y: -4.2333145}
-      - {x: 3.7666857, y: -3.999}
-      - {x: -5.764434, y: -3.999}
-      - {x: -5.945947, y: -3.897898}
-      - {x: -5.968855, y: -3.8609004}
-      - {x: -6.051025, y: -3.785873}
-      - {x: -7.582088, y: -3.0203936}
-      - {x: -7.6727295, y: -2.999}
-      - {x: -7.7644343, y: -2.999}
-      - {x: -7.945947, y: -2.8978977}
-      - {x: -7.9688544, y: -2.8609009}
-      - {x: -8.051024, y: -2.785873}
-      - {x: -9.582088, y: -2.0203938}
-      - {x: -9.6727295, y: -1.9990001}
-      - {x: -24.764685, y: -1.9990001}
-      - {x: -24.999, y: -1.7646854}
-      - {x: -24.999, y: 5.764787}
-      - {x: -24.764788, y: 5.9990845}
-      - {x: -24.373701, y: 5.9992256}
-      - {x: -24.187542, y: 6.1073184}
-      - {x: -24.025787, y: 6.390478}
-      - {x: -23.999, y: 6.491372}
-      - {x: -23.999, y: 6.764787}
-      - {x: -23.764788, y: 6.999085}
-      - {x: -23.373701, y: 6.9992256}
-      - {x: -23.187542, y: 7.1073184}
-      - {x: -23.025787, y: 7.3904786}
-      - {x: -22.999, y: 7.491373}
-      - {x: -22.999, y: 7.764787}
-      - {x: -22.764788, y: 7.999085}
-      - {x: -22.373701, y: 7.9992256}
-      - {x: -22.187542, y: 8.107319}
-      - {x: -22.025787, y: 8.390478}
-      - {x: -21.999, y: 8.491373}
-      - {x: -21.999, y: 8.764762}
-      - {x: -21.764761, y: 8.999063}
-      - {x: -21.52305, y: 8.999129}
-      - {x: -21.376055, y: 9.0600605}
-      - {x: -21.059872, y: 9.376399}
-      - {x: -20.999012, y: 9.523407}
-      - {x: -20.999142, y: 10.476933}
-      - {x: -21.060076, y: 10.623958}
-      - {x: -21.376415, y: 10.940142}
-      - {x: -21.52339, y: 11.001001}
-      - {x: -27.766685, y: 11.001001}
-      - {x: -28.001, y: 10.766686}
-      - {x: -28.001, y: -8.766686}
-      - {x: -27.766685, y: -9.001001}
-      - {x: 3.7666857, y: -9.001001}
-    - - {x: 21.001, y: -8.766686}
-      - {x: 21.001, y: -4.2333145}
-      - {x: 20.766685, y: -3.999}
-      - {x: 8.2333145, y: -3.999}
-      - {x: 7.999, y: -4.2333145}
-      - {x: 7.999, y: -8.766686}
-      - {x: 8.2333145, y: -9.001001}
-      - {x: 20.766685, y: -9.001001}
+    m_Paths: []
   m_VertexDistance: 0.0005
   m_OffsetDistance: 0.4
   m_UseDelaunayMesh: 0
@@ -4532,6 +4474,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game031.DialogueTrigger
   interactWithE: 1
+  promptOffset: {x: 0, y: 0}
   lines:
   - speaker: {fileID: 11400000, guid: da9f7422f0b848e597a50f824052ca22, type: 2}
     text: "Wcze\u015Bniej nie by\u0142o tu tabliczki!"

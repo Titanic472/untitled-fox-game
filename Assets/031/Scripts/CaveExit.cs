@@ -8,7 +8,7 @@ namespace Game031
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (!other.TryGetComponent(out PlayerController player) || player.IsMovementLocked)
+            if (!other.TryGetComponent(out PlayerController player) || player.EnteringScene || player.IsMovementLocked)
                 return;
             if (string.IsNullOrWhiteSpace(destination))
                 GameManager.instance.LevelCompleted();

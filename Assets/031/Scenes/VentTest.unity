@@ -408,6 +408,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5103273054233676233, guid: 75eed48336ac6fe448ea387f61cadd14, type: 3}
+      propertyPath: orthographic size
+      value: 6.75
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -610,6 +614,14 @@ PrefabInstance:
     - target: {fileID: 1007843249866985849, guid: b45f9e653046cf047b0a6f0bf2b64a08, type: 3}
       propertyPath: m_Name
       value: Geyser
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032970822874183741, guid: b45f9e653046cf047b0a6f0bf2b64a08, type: 3}
+      propertyPath: InitialModule.maxNumParticles
+      value: 350
+      objectReference: {fileID: 0}
+    - target: {fileID: 6283446008590962296, guid: b45f9e653046cf047b0a6f0bf2b64a08, type: 3}
+      propertyPath: riseTime
+      value: 0.65
       objectReference: {fileID: 0}
     - target: {fileID: 6627254542385498487, guid: b45f9e653046cf047b0a6f0bf2b64a08, type: 3}
       propertyPath: m_LocalPosition.x

@@ -142,7 +142,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   groundCheckDepth: 0.06
-  jumpForce: 16.67
+  jumpForce: 17.6
   coyoteTime: 0.15
   jumpBufferTime: 0.12
   jumpCut: 0.5

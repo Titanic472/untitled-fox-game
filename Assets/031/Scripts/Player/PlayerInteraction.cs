@@ -20,6 +20,7 @@ namespace Game031
             }
             else if (other.CompareTag("LevelExit"))
             {
+                if (player.EnteringScene) return;
                 if (game.keysCompleted)
                     game.LevelCompleted();
                 else

@@ -67,6 +67,8 @@ namespace Game031
         private bool movementLocked;
         private bool returning;
         private SceneEntrance arrival;
+        private bool firstArrivalStep;
+        internal bool EnteringScene { get; private set; }
         private float entryTime;
         private float entryVelocity;
         public bool IsMovementLocked => movementLocked || reaction != Reaction.None || entryTime > 0f;
@@ -92,6 +94,7 @@ namespace Game031
                     position = ground.Position;
                 ReturnTo(position);
             }
+            firstArrivalStep = EnteringScene = arrival != null;
             bool fallingEntry = arrival && arrival.Mode == SceneEntrance.EntryMode.Fall;
             sceneStart = fallingEntry ? defaultStart : new ReturnPoint(transform, body.position);
             respawnPoint ??= sceneStart;
@@ -194,6 +197,9 @@ namespace Game031
             if (SceneTravel.Loading || GameManager.instance.currentGameState != GameManager.GameState.GAME)
                 return;
 
+            // Trigger callbacks run after this step, including the final auto-walk step.
+            EnteringScene = firstArrivalStep || entryTime > 0f;
+            firstArrivalStep = false;
             float vy = body.linearVelocity.y;
             bool grounded = vy <= 0.01f && HasGroundBelow();
             if (entryTime > 0f)

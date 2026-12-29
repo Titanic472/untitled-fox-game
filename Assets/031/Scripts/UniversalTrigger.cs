@@ -31,9 +31,29 @@ namespace Game031{
 
         private void OnTriggerEnter2D(Collider2D other){
             if (!isRunning && other.CompareTag("Player")){
+                // Skip the entire exit before scheduling delays or consuming triggerOnce.
+                // Physics will send another Enter only after the player leaves and returns.
+                if (other.TryGetComponent(out PlayerController player) && player.EnteringScene && IsSceneExit())
+                    return;
                 isRunning = true;
                 StartCoroutine(ProcessTriggerRoutine(eventsToRun));
             }
+        }
+
+        private bool IsSceneExit()
+        {
+            foreach (var item in eventsToRun)
+            {
+                var action = item.onExecute;
+                if (action == null) continue;
+                for (int i = 0; i < action.GetPersistentEventCount(); i++)
+                {
+                    if (action.GetPersistentMethodName(i) == nameof(GameActions.LoadSceneAt) &&
+                        (action.GetPersistentTarget(i) is GameActions || action.GetPersistentTarget(i) is GameManager))
+                        return true;
+                }
+            }
+            return false;
         }
 
         // Uniwersalna metoda przetwarzająca wszystkie akcje po kolei

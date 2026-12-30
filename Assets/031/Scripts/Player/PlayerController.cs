@@ -66,6 +66,8 @@ namespace Game031
         private Reaction reaction;
         private bool movementLocked;
         private bool returning;
+        internal bool Returning => returning;
+        internal event System.Action<bool> Returned;
         private SceneEntrance arrival;
         private bool firstArrivalStep;
         internal bool EnteringScene { get; private set; }
@@ -345,6 +347,7 @@ namespace Game031
                 else
                 {
                     ReturnTo((damageResetPoint ?? sceneStart).Position);
+                    Returned?.Invoke(false);
                     BeginReaction(Reaction.StandUp);
                 }
                 if (Camera.main && Camera.main.TryGetComponent(out CameraFollow follow))
@@ -391,6 +394,7 @@ namespace Game031
             if (point.ScenePath == gameObject.scene.path)
             {
                 ReturnTo(point.Position);
+                Returned?.Invoke(true);
                 SaveCurrentDamageResetPoint();
                 BeginReaction(Reaction.StandUp);
                 return;

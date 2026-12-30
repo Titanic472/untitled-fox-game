@@ -30,6 +30,7 @@ namespace UnityStandardAssets._2D
         private Vector2 lastSize;
         private int lastPixelHeight;
         private Vector2 velocity;
+        internal float LookAhead { get; set; }
 
         private void OnValidate() => bounds = null;
 
@@ -52,7 +53,7 @@ namespace UnityStandardAssets._2D
             Vector2 position = player.GetComponent<Rigidbody2D>().position;
             heightAnchor = position.y;
             velocity = Vector2.zero;
-            SetPosition(Confine(position + Vector2.up * verticalOffset));
+            SetPosition(Confine(position + new Vector2(LookAhead, verticalOffset)));
         }
 
         private void LateUpdate()
@@ -84,7 +85,7 @@ namespace UnityStandardAssets._2D
             float safeHeight = halfHeight * (1f - 2f * edgeMargin);
             float targetY = Mathf.Clamp(heightAnchor + verticalOffset,
                 position.y - safeHeight, position.y + safeHeight);
-            Vector2 target = Confine(new Vector2(position.x, targetY));
+            Vector2 target = Confine(new Vector2(position.x + LookAhead, targetY));
             Vector2 next = new Vector2(
                 Mathf.SmoothDamp(current.x, target.x, ref velocity.x, horizontalTime / horizontalBoost),
                 Mathf.SmoothDamp(current.y, target.y, ref velocity.y,

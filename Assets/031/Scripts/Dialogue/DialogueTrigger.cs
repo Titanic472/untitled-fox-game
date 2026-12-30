@@ -17,9 +17,15 @@ namespace Game031
         [SerializeField] private Vector2 promptOffset;
         internal Vector2 PromptOffset => promptOffset;
         [SerializeField] private DialogueLine[] lines;
+        internal event System.Action Interacted;
 
         public void StartDialogue()
         {
+            if (Interacted != null)
+            {
+                Interacted();
+                return;
+            }
             if (GameManager.instance)
                 GameManager.instance.GetComponent<DialogueManager>().Play(lines);
         }

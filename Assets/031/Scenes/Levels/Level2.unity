@@ -45391,7 +45391,7 @@ MonoBehaviour:
   - speaker: {fileID: 11400000, guid: 100c41f998dd489a98f826ebe72f570c, type: 2}
     text: "Dopiero wsta\u0142e\u015B, a ju\u017C chcesz i\u015B\u0107?"
   - speaker: {fileID: 11400000, guid: 100c41f998dd489a98f826ebe72f570c, type: 2}
-    text: "Uwa\u017Caj na siebie"
+    text: "Uwa\u017Caj na siebie..."
 --- !u!1 &3200000360
 GameObject:
   m_ObjectHideFlags: 0
@@ -46495,14 +46495,14 @@ MonoBehaviour:
   rabbit: {fileID: 11400000, guid: 100c41f998dd489a98f826ebe72f570c, type: 2}
   whispers:
   - O rany! Co on tu robi?
-  - "Jeszcze \u017Cyje, musze mu pom\xF3c!"
-  - "*\u015Bwiat sie rozp\u0142ywa we mgle* "
-  - "Le\u017Cy ju\u017C kilka godzin, oby opatrunki i leki pomog\u0142y"
+  - "Jeszcze \u017Cyje, musz\u0119 mu pom\xF3c!"
+  - "*\u015Bwiat si\u0119 rozp\u0142ywa we mgle*"
+  - "Le\u017Cy ju\u017C kilka godzin, oby opatrunki i leki pomog\u0142y!"
   - "*wracasz do kr\xF3lestwa snu*"
   enableHarryEasterEgg: 1
   encounter:
-  - "O wreszcie, ile mo\u017Cna czeka\u0107!"
-  - "To cud, \u017Ce prze\u017Cy\u0142e\u015B, metr w bok i juz by\u015B by\u0142
+  - "O, wreszcie, ile mo\u017Cna czeka\u0107!"
+  - "To cud, \u017Ce prze\u017Cy\u0142e\u015B. Metr w bok i ju\u017C by\u015B by\u0142
     na ostrych ska\u0142ach!"
   - "Odpocznij chwil\u0119 przy ogniu. Musisz nabra\u0107 si\u0142, zanim ruszysz
     dalej."

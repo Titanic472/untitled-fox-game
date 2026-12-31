@@ -73,7 +73,7 @@ namespace Game031
         internal bool EnteringScene { get; private set; }
         private float entryTime;
         private float entryVelocity;
-        public bool IsMovementLocked => movementLocked || reaction != Reaction.None || entryTime > 0f;
+        public bool IsMovementLocked => movementLocked || returning || reaction != Reaction.None || entryTime > 0f;
 
         private float horizontal;
         private float waterVelocityX;
@@ -336,7 +336,7 @@ namespace Game031
             try
             {
                 // Stretch the two-frame Hurt clip over the fade without slowing ordinary hits.
-                animator.speed = 0.25f;
+                if (reaction == Reaction.Hurt) animator.speed = 0.25f;
                 yield return SceneTravel.Fade(curtain, 0f, 1f, 0.8f, true);
                 animator.speed = previousSpeed;
                 if (died)
@@ -344,16 +344,15 @@ namespace Game031
                     TravelTo(respawnPoint, true);
                     if (pendingReturn != null) yield break;
                 }
-                else
-                {
-                    ReturnTo((damageResetPoint ?? sceneStart).Position);
-                    Returned?.Invoke(false);
-                    BeginReaction(Reaction.StandUp);
-                }
+                else RestoreDamagePosition();
+                // Hold the first pose until the player can see the entire stand-up clip.
+                animator.speed = 0f;
                 if (Camera.main && Camera.main.TryGetComponent(out CameraFollow follow))
                     follow.SnapToPlayer();
                 yield return new WaitForSeconds(0.3f);
                 yield return SceneTravel.Fade(curtain, 1f, 0f, 0.4f, true);
+                if (animator.isActiveAndEnabled)
+                    yield return new WaitForSeconds(0.35f);
             }
             finally
             {
@@ -382,6 +381,20 @@ namespace Game031
 
             reaction = Reaction.None;
             animator.Play(IsGrounded ? "Base Layer.Idle" : "Base Layer.Jump", 0, 0f);
+        }
+
+        public void ReturnToDamagePoint()
+        {
+            if (returning || SceneTravel.Loading || pendingReturn != null) return;
+            StopInput();
+            StartCoroutine(DamageReturn(false));
+        }
+
+        private void RestoreDamagePosition()
+        {
+            ReturnTo((damageResetPoint ?? sceneStart).Position);
+            Returned?.Invoke(false);
+            BeginReaction(Reaction.StandUp);
         }
 
         public void Respawn() => TravelTo(respawnPoint);

@@ -41,4 +41,12 @@ Zderzenie z zaporą, bokiem rudy albo spadającym głazem zabiera serce i urucha
 
 Skopiuj obiekt z grupy **Checkpoints** i przenieś go nad środek prostego odcinka. Sprawdź, czy argument wywołania `SetDamageResetPointFromTrigger` wskazuje kopię triggera. Zostaw kilka pól rozbiegu przed luką. Lampę przenieś razem z punktem. Pełne odrodzenie przywraca liska na peron i ustawia wagonik na starcie.
 
-Na **Minecart ride** dostosujesz prędkość, siłę skoku, grawitację i wysokość utraty życia (Fall Limit w układzie świata). Przy wydłużaniu trasy zwiększ End X na **Mine**, żeby rozłożyć paralaksę na całą długość. Ostatni odcinek testowy urywa się na X = 61.
+Na **Minecart ride** dostosujesz prędkość, siłę skoku, grawitację i wysokość utraty życia (Fall Limit w układzie świata). Przy wydłużaniu trasy zwiększ End X na **Mine**, żeby rozłożyć paralaksę na całą długość.
+
+## Finał trasy
+
+Ostatni checkpoint (X = 152,72) oprócz zapisu punktu powrotu wywołuje `MinecartLaunch.Arm` i od tej chwili wagonik jedzie sam. Kopiując checkpointy na wcześniejsze odcinki, użyj jednego z tych bez akcji `Arm`.
+
+Tor kończy się przy X = 165. Wagonik opada na środek **Geyser Wide** (X = 168,5). Na **Geyser landing** ustawisz opóźnienia pytajnika, drgań i erupcji. Jeśli przenosisz gejzer, przesuń też oba triggery. **Geyser exit** musi pozostać w zasięgu strumienia i prowadzi do `Level6#Geyser`.
+
+W Level6 wagonik wylatuje zza krawędzi krateru, zjeżdża po skalnym zboczu i traci oba koła przy uderzeniu w płot. Po lądowaniu na dolnej półce lisek odzyskuje sterowanie i oba punkty powrotu zostają ustawione na tej półce.

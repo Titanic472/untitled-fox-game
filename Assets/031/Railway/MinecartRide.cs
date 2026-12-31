@@ -19,7 +19,7 @@ namespace Game031
         [SerializeField] Sprite[] airborne;
         [Header("Ride")]
         [SerializeField, Min(1)] float speed = 7.5f;
-        [SerializeField, Min(1)] float jumpSpeed = 15f;
+        [SerializeField, Min(1)] float jumpSpeed = 15.58f;
         [SerializeField, Min(1)] float gravity = 35f;
         [SerializeField] float fallLimit = -5f;
         [SerializeField] LayerMask ground = 1 << 6;
@@ -41,6 +41,7 @@ namespace Game031
         Animator animator;
         SpriteRenderer fox;
         CameraFollow follow;
+        MinecartLaunch launch;
         Vector2 station;
         float feet, vertical, tilt, bounce, rollout;
         bool grounded, held;
@@ -55,6 +56,7 @@ namespace Game031
             fox = player.GetComponent<SpriteRenderer>();
             view = Camera.main;
             follow = view.GetComponent<CameraFollow>();
+            launch = GetComponent<MinecartLaunch>();
             pixels = view.GetComponent<PixelPerfectCamera>();
             stationSize = view.orthographicSize;
             station = cart.position;
@@ -152,6 +154,7 @@ namespace Game031
 
         void Restore(bool died)
         {
+            if (launch) launch.ResetSequence(died);
             if (phase == Phase.Waiting) return;
             if (!died && phase == Phase.Riding)
             {
@@ -176,6 +179,12 @@ namespace Game031
 
         void Update()
         {
+            if (launch && launch.Armed)
+            {
+                held = false;
+                jump.ClearBuffer();
+                return;
+            }
             if (phase != Phase.Riding || player.Returning || !Playing || rollout > 0) return;
             held = Input.GetKey(KeyCode.Space);
             if (Input.GetKeyDown(KeyCode.Space)) jump.Queue(.12f);
@@ -193,6 +202,14 @@ namespace Game031
             }
 
             Vector2 contact = body.position - Vector2.up * feet;
+            if (launch && launch.Guide(contact, speed, dt, out Vector2 position, out float angle))
+            {
+                grounded = launch.AtRest;
+                vertical = (position.y - contact.y) / dt;
+                tilt = angle;
+                body.MovePosition(position + Vector2.up * feet);
+                return;
+            }
             float dx = speed * dt;
             float x = contact.x + dx;
             float previousVertical = vertical;
@@ -201,13 +218,7 @@ namespace Game031
             vertical -= gravity * dt;
             float y = contact.y + vertical * dt;
 
-            // Sweep across one physics step. Follow connected 45 degree rails in either
-            // direction, but catch a new platform only when crossing its top from above.
-            float reach = rolling ? dx + .02f : .012f;
-            float ceiling = contact.y + reach;
-            var hit = Physics2D.Raycast(new Vector2(x, ceiling), Vector2.down,
-                Mathf.Max(0, ceiling - Mathf.Min(y, contact.y - reach)) + .005f, ground);
-            grounded = vertical <= 0 && hit && hit.fraction > 0 && hit.normal.y > .6f;
+            grounded = TryLand(contact, dx, y, rolling, out var hit);
             if (grounded)
             {
                 if (!rolling) bounce = .14f;
@@ -239,6 +250,30 @@ namespace Game031
                 wheel.Rotate(0, 0, -dx * Mathf.Rad2Deg / .25f);
             body.MovePosition(new Vector2(x, y + feet));
             if (y < fallLimit) player.TakeDamageWithReset();
+        }
+
+        bool TryLand(Vector2 previous, float dx, float nextY, bool rolling, out RaycastHit2D hit)
+        {
+            // A 45-degree rail can rise by dx, even while the cart is still ascending.
+            const float skin = .02f;
+            const float tolerance = .005f;
+            float ceiling = previous.y + dx + skin;
+            float bottom = rolling ? Mathf.Min(nextY, previous.y - dx - skin) : nextY;
+            hit = default;
+            if (bottom > previous.y + dx + tolerance) return false;
+
+            hit = Physics2D.Raycast(new Vector2(previous.x + dx, ceiling), Vector2.down,
+                ceiling - bottom + tolerance, ground);
+            if (!hit || hit.fraction <= 0 || hit.normal.y <= .6f) return false;
+            if (rolling || hit.point.y <= previous.y) return true;
+
+            // Only a continuous climb may catch the cart above its previous position.
+            // A higher ledge across a gap must not pull the cart up from below.
+            var start = Physics2D.Raycast(previous + Vector2.up * skin, Vector2.down,
+                dx + skin + tolerance, ground);
+            return start && start.fraction > 0 && start.normal.y > .6f &&
+                start.point.y <= previous.y + tolerance &&
+                hit.point.y - start.point.y <= dx + tolerance;
         }
 
         void LateUpdate()

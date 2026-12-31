@@ -91,7 +91,10 @@ namespace Game031
         {
             point = null;
             if (entrance == null) return SceneEntrance.TryFind(scene, null, out point);
-            string name = System.IO.Path.GetFileNameWithoutExtension(destination);
+            // A dot can be part of a level name (Level4.5).
+            string name = System.IO.Path.GetFileName(destination);
+            if (name.EndsWith(".unity", System.StringComparison.OrdinalIgnoreCase))
+                name = System.IO.Path.GetFileNameWithoutExtension(name);
             if (!string.Equals(scene.name, name, System.StringComparison.OrdinalIgnoreCase))
                 return false;
             return SceneEntrance.TryFind(scene, entrance, out point);

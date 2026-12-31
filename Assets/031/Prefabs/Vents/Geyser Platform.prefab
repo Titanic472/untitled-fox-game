@@ -32,7 +32,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4076548231073109604}
+  - {fileID: 637138506310630655}
   - {fileID: 6147434639770175091}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -154,8 +154,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game031.EruptionVent
   fluid: 0
-  streamStyle: 0
-  stream: {fileID: 3411159714958953048}
+  streamStyle: 1
+  stream: {fileID: 9182605869592078152}
   range: 5
   duration: 3.1
   riseTime: 1.6
@@ -169,7 +169,7 @@ MonoBehaviour:
   drawGizmo: 1
   platform: {fileID: 6147434639770175091}
   descentTime: 1.6
---- !u!1 &843390243795020705
+--- !u!1 &1903919812768289135
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -177,9 +177,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4076548231073109604}
-  - component: {fileID: 3411159714958953048}
-  - component: {fileID: 2631314923351511865}
+  - component: {fileID: 637138506310630655}
+  - component: {fileID: 9182605869592078152}
+  - component: {fileID: 4395780607855921591}
   m_Layer: 0
   m_Name: Water
   m_TagString: Untagged
@@ -187,28 +187,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4076548231073109604
+--- !u!4 &637138506310630655
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 843390243795020705}
+  m_GameObject: {fileID: 1903919812768289135}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3105936308563766191}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!198 &3411159714958953048
+--- !u!198 &9182605869592078152
 ParticleSystem:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 843390243795020705}
+  m_GameObject: {fileID: 1903919812768289135}
   serializedVersion: 8
   lengthInSec: 5
   simulationSpeed: 1
@@ -4925,14 +4925,14 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
---- !u!199 &2631314923351511865
+--- !u!199 &4395780607855921591
 ParticleSystemRenderer:
   serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 843390243795020705}
+  m_GameObject: {fileID: 1903919812768289135}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0

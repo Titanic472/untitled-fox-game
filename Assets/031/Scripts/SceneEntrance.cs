@@ -31,9 +31,10 @@ namespace Game031
         {
             point = null;
             SceneEntrance match = null;
-            foreach (var entrance in FindObjectsByType<SceneEntrance>(FindObjectsSortMode.None))
+            // PlayerController.Awake can run before the entrance receives OnEnable.
+            foreach (var entrance in FindObjectsByType<SceneEntrance>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
-                if (entrance.gameObject.scene != scene || !entrance.isActiveAndEnabled)
+                if (entrance.gameObject.scene != scene || !entrance.enabled || !entrance.gameObject.activeInHierarchy)
                     continue;
                 if (id == null ? !entrance.defaultEntrance : entrance.name != id)
                     continue;

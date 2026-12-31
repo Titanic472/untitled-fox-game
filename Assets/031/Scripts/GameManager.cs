@@ -154,12 +154,7 @@ namespace Game031
         public void LevelCompleted()
         {
             if (currentGameState != GameState.GAME) return;
-            AddPoints(100 * livesNumber + 40 * killsNumber);
-            string scene = SceneManager.GetActiveScene().name;
-            string key = scene == "Level 1" ? "HighScoreLevel1" : "HighScore_" + scene;
-            int best = Mathf.Max(score, PlayerPrefs.GetInt(key));
-            PlayerPrefs.SetInt(key, best);
-            ui.SetResult(score, best);
+            ui.SetCompletionTime((int)elapsed);
             SetGameState(GameState.LEVEL_COMPLETED);
         }
 

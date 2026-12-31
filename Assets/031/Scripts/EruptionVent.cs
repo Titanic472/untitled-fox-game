@@ -47,6 +47,9 @@ namespace Game031
         [SerializeField, Min(0.1f)] private float descentTime = 1.6f;
 
         private BoxCollider2D hitbox;
+        internal Vector2 Mouth => transform.TransformPoint(Vector3.up * mouthY);
+        internal Vector2 StreamTip => transform.TransformPoint(Vector3.up *
+            (mouthY + (hitbox.enabled ? hitbox.size.y : 0f)));
         private VentParticles particles;
         private float wait;
         private float elapsed;

@@ -8,8 +8,7 @@ namespace Game031
         [SerializeField] private Canvas gameCanvas;
         [SerializeField] private Canvas pauseMenuCanvas;
         [SerializeField] private Canvas levelCompletedCanvas;
-        [SerializeField] private TMP_Text scoreLabel;
-        [SerializeField] private TMP_Text highScoreText;
+        [SerializeField] private TMP_Text completionTime;
         private bool inGame;
         private bool hudHidden;
 
@@ -29,10 +28,9 @@ namespace Game031
             levelCompletedCanvas.gameObject.SetActive(state == GameManager.GameState.LEVEL_COMPLETED);
         }
 
-        internal void SetResult(int score, int best)
+        internal void SetCompletionTime(int seconds)
         {
-            scoreLabel.text = $"Your score: {score}";
-            highScoreText.text = $"The best score: {best}";
+            completionTime.text = $"{seconds / 3600:00}:{seconds / 60 % 60:00}:{seconds % 60:00}";
         }
     }
 }

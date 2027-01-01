@@ -45341,6 +45341,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game031.SecretWall
   wall: {fileID: 368959873}
+  roomFocus: {fileID: 0}
+  focusMinY: 0
+  glows: []
   fadeSeconds: 0.45
 --- !u!61 &912358157
 BoxCollider2D:
@@ -48517,7 +48520,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3135544491908160073, guid: 75eed48336ac6fe448ea387f61cadd14, type: 3}
       propertyPath: verticalOffset
-      value: 0
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3135544491908160073, guid: 75eed48336ac6fe448ea387f61cadd14, type: 3}
       propertyPath: limits.Array.data[0].x

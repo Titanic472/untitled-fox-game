@@ -36,6 +36,7 @@ namespace UnityStandardAssets._2D
 
         private float heightAnchor;
         private float groundedTime;
+        internal Transform RoomFocus { get; set; }
 
         private void Start()
         {
@@ -85,7 +86,15 @@ namespace UnityStandardAssets._2D
             float safeHeight = halfHeight * (1f - 2f * edgeMargin);
             float targetY = Mathf.Clamp(heightAnchor + verticalOffset,
                 position.y - safeHeight, position.y + safeHeight);
-            Vector2 target = Confine(new Vector2(position.x + LookAhead, targetY));
+            Vector2 target = new Vector2(position.x + LookAhead, targetY);
+            if (RoomFocus)
+            {
+                // Frame the exhibit while keeping the player and the floor on screen.
+                Vector2 margin = new Vector2(halfHeight * view.aspect, halfHeight) - Vector2.one * 1.5f;
+                margin = Vector2.Max(margin, Vector2.zero);
+                target = Vector2.Max(position - margin, Vector2.Min(position + margin, RoomFocus.position));
+            }
+            target = Confine(target);
             Vector2 next = new Vector2(
                 Mathf.SmoothDamp(current.x, target.x, ref velocity.x, horizontalTime / horizontalBoost),
                 Mathf.SmoothDamp(current.y, target.y, ref velocity.y,

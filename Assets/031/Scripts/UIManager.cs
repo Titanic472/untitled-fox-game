@@ -8,6 +8,7 @@ namespace Game031
         [SerializeField] private Canvas gameCanvas;
         [SerializeField] private Canvas pauseMenuCanvas;
         [SerializeField] private Canvas levelCompletedCanvas;
+        [SerializeField] private Canvas gameOverCanvas;
         [SerializeField] private TMP_Text completionTime;
         private bool inGame;
         private bool hudHidden;
@@ -26,6 +27,7 @@ namespace Game031
             RefreshHud();
             pauseMenuCanvas.gameObject.SetActive(state == GameManager.GameState.PAUSE_MENU);
             levelCompletedCanvas.gameObject.SetActive(state == GameManager.GameState.LEVEL_COMPLETED);
+            gameOverCanvas.gameObject.SetActive(state == GameManager.GameState.GAME_OVER);
         }
 
         internal void SetCompletionTime(int seconds)

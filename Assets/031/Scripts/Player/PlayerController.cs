@@ -142,6 +142,22 @@ namespace Game031
 
         public void EnableMovement() => movementLocked = false;
 
+        internal IEnumerator WalkLeftTo(float targetX, float speed)
+        {
+            LockMovement();
+            sprite.flipX = true;
+            var step = new WaitForFixedUpdate();
+            while (!IsGrounded) yield return step;
+            animator.SetBool("isRunning", true);
+            while (body.position.x > targetX + .01f)
+            {
+                float remaining = body.position.x - targetX;
+                body.linearVelocityX = -Mathf.Min(speed, remaining / Time.fixedDeltaTime);
+                yield return step;
+            }
+            StopInput();
+        }
+
         internal void LaunchFromWater(Vector2 velocity)
         {
             if (!isActiveAndEnabled || IsMovementLocked || SceneTravel.Loading || pendingReturn != null)
@@ -341,18 +357,29 @@ namespace Game031
                 animator.speed = previousSpeed;
                 if (died)
                 {
+                    var game = GameManager.instance;
+                    game.GameOver();
+                    curtain.gameObject.SetActive(false);
+                    while (game.currentGameState == GameManager.GameState.GAME_OVER)
+                        yield return null;
+                    if (SceneTravel.Loading || game.currentGameState != GameManager.GameState.GAME)
+                        yield break;
+                    curtain.gameObject.SetActive(true);
                     TravelTo(respawnPoint, true);
                     if (pendingReturn != null) yield break;
                 }
                 else RestoreDamagePosition();
-                // Hold the first pose until the player can see the entire stand-up clip.
+                // Hold the first pose until the curtain is half transparent.
                 animator.speed = 0f;
                 if (Camera.main && Camera.main.TryGetComponent(out CameraFollow follow))
                     follow.SnapToPlayer();
                 yield return new WaitForSeconds(0.3f);
-                yield return SceneTravel.Fade(curtain, 1f, 0f, 0.4f, true);
-                if (animator.isActiveAndEnabled)
-                    yield return new WaitForSeconds(0.35f);
+                var reveal = SceneTravel.Fade(curtain, 1f, 0f, 0.4f, true);
+                while (reveal.MoveNext())
+                {
+                    if (curtain.color.a <= 0.5f) animator.speed = previousSpeed;
+                    yield return reveal.Current;
+                }
             }
             finally
             {

@@ -11,6 +11,7 @@ namespace Game031
         [SerializeField, Range(0f, 1f)] public float globalSFXVolume = 1f;
         public enum GameState { GAME, PAUSE_MENU, LEVEL_COMPLETED, GAME_OVER, MAIN_MENU, DIALOGUE }
         public static GameManager instance { get; private set; }
+        public MusicPlayer Music { get; private set; }
         public GameState currentGameState { get; private set; } = GameState.MAIN_MENU;
         public const int maxKeysNumber = 3;
         public bool keysCompleted => keysFound >= maxKeysNumber;
@@ -68,6 +69,7 @@ namespace Game031
                 return;
             }
             instance = this;
+            Music = GetComponent<MusicPlayer>();
             DontDestroyOnLoad(gameObject);
             ui = GetComponent<UIManager>();
             hud = GetComponent<HUDController>();
@@ -136,8 +138,7 @@ namespace Game031
                 AddLives(-1);
                 return true;
             }
-            livesNumber = StartingLives;
-            hud.SetHealth(livesNumber);
+            AddLives(-1);
             return false;
         }
 
@@ -163,7 +164,15 @@ namespace Game031
         public void InGame() => SetGameState(GameState.GAME);
         public void OnResumeButtonClicked() => InGame();
         public void LoadSceneAt(string destination) => SceneTravel.Load(destination);
-        public void GameOver() => OnRestartButtonClicked();
+        public void GameOver() => SetGameState(GameState.GAME_OVER);
+
+        public void OnRespawnButtonClicked()
+        {
+            if (currentGameState != GameState.GAME_OVER || SceneTravel.Loading) return;
+            livesNumber = StartingLives;
+            hud.SetHealth(livesNumber, immediate: true);
+            InGame();
+        }
 
         public void OnRestartButtonClicked()
         {

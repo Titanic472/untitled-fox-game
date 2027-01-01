@@ -520,6 +520,7 @@ GameObject:
   - component: {fileID: 440096156}
   - component: {fileID: 440096158}
   - component: {fileID: 440096157}
+  - component: {fileID: 440096159}
   m_Layer: 0
   m_Name: Fox
   m_TagString: Untagged
@@ -584,6 +585,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 440096155}
   m_CullTransparentMesh: 1
+--- !u!114 &440096159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 440096155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c1b1fa88df388c42982ad9c1a06d741, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game031.IslandFox
+  frames:
+  - {fileID: 21300000, guid: dbbea4bc7859bd24586873f4e5fc2f60, type: 3}
+  - {fileID: 21300000, guid: efaad0dc3d3e9ca40b6ec647f0dd176b, type: 3}
+  - {fileID: 21300000, guid: a970932fccd30314e958c83cf484b1a3, type: 3}
+  - {fileID: 21300000, guid: c29fe5603a67d514bad42c5d3294d323, type: 3}
+  frameTime: 0.22
 --- !u!1 &505780346
 GameObject:
   m_ObjectHideFlags: 0

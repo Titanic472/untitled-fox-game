@@ -63,7 +63,7 @@ namespace Game031
         private void ShowLine()
         {
             DialogueLine line = lines[lineIndex];
-            string text = (line.text ?? "").Replace('ę', 'e').Trim();
+            string text = (line.text ?? "").Replace('ę', 'e').Replace('ą', 'a').Trim();
             bool narration = text.Length > 2 && text[0] == '*' && text[text.Length - 1] == '*';
             window.gameObject.SetActive(!narration);
             if (narration)

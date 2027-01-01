@@ -46517,6 +46517,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3135544491908160073, guid: 75eed48336ac6fe448ea387f61cadd14, type: 3}
+      propertyPath: verticalOffset
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3135544491908160073, guid: 75eed48336ac6fe448ea387f61cadd14, type: 3}
       propertyPath: limits.Array.data[0].x
       value: -26
       objectReference: {fileID: 0}

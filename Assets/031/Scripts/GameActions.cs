@@ -10,5 +10,11 @@ namespace Game031
         public void LevelCompleted() => GameManager.instance.LevelCompleted();
         public void PauseMenu() => GameManager.instance.PauseMenu();
         public void InGame() => GameManager.instance.InGame();
+        public void ChangeMusic(MusicTrack track) => GameManager.instance.Music.ChangeMusic(track);
+        public void PlayMusic() => GameManager.instance.Music.PlayMusic();
+        public void PauseMusic() => GameManager.instance.Music.PauseMusic();
+        public void ResumeMusic() => GameManager.instance.Music.ResumeMusic();
+        public void StopMusic() => GameManager.instance.Music.StopMusic();
+        public void SetMusicVolume(float volume) => GameManager.instance.Music.SetMusicVolume(volume);
     }
 }

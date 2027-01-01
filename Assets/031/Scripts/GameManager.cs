@@ -54,6 +54,7 @@ namespace Game031
             if (menu)
             {
                 ResetSession();
+                instance.Music.RestoreMenuMusic();
                 instance.SetGameState(GameState.MAIN_MENU);
             }
             else
@@ -69,6 +70,7 @@ namespace Game031
                 return;
             }
             instance = this;
+            globalSFXVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(AudioSettingsMenu.EffectsKey, globalSFXVolume));
             Music = GetComponent<MusicPlayer>();
             DontDestroyOnLoad(gameObject);
             ui = GetComponent<UIManager>();
@@ -96,6 +98,11 @@ namespace Game031
 
         private void Update()
         {
+            if (AudioSettingsMenu.Active)
+            {
+                if (Input.GetKeyDown(KeyCode.Escape)) AudioSettingsMenu.Active.Close();
+                return;
+            }
             if (SceneTravel.Loading || currentGameState == GameState.MAIN_MENU) return;
             if (Input.GetKeyDown(KeyCode.Escape))
             {
@@ -160,7 +167,11 @@ namespace Game031
         }
 
         internal void BeginDialogue() => SetGameState(GameState.DIALOGUE);
-        public void PauseMenu() => SetGameState(GameState.PAUSE_MENU);
+        public void PauseMenu()
+        {
+            ui.SetPauseTime((int)elapsed);
+            SetGameState(GameState.PAUSE_MENU);
+        }
         public void InGame() => SetGameState(GameState.GAME);
         public void OnResumeButtonClicked() => InGame();
         public void LoadSceneAt(string destination) => SceneTravel.Load(destination);

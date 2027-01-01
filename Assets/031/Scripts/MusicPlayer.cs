@@ -8,6 +8,10 @@ namespace Game031
     {
         [SerializeField] private MusicTrack defaultTrack;
         [SerializeField, Range(0, 1)] private float volume = 0.7f;
+        internal float UserVolume { get; private set; }
+        private float sceneVolume = 1f;
+        [SerializeField, Min(0), Tooltip("Duration of track changes, fade-in and fade-out. Zero disables fades.")]
+        private float fadeSeconds = 1f;
 #if UNITY_EDITOR
         [Header("Loop preview (Play Mode only)")]
         [SerializeField] private bool testLoop;
@@ -15,7 +19,11 @@ namespace Game031
         private double previewEnd;
 #endif
 
-        private readonly AudioSource[] sources = new AudioSource[2];
+        private AudioSource[] sources = new AudioSource[2];
+        private AudioSource[] outgoing = new AudioSource[2];
+        private AudioClip outgoingCopy;
+        private double fadeStart;
+        private float fadeDuration, gain, outgoingGain;
         private int loopStart, loopEnd, firstSample, pausedSample, active;
         private double startTime, boundary, loopDuration;
         private bool nativeLoop;
@@ -27,15 +35,28 @@ namespace Game031
 
         private void Awake()
         {
-            for (int i = 0; i < sources.Length; i++)
+            UserVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(AudioSettingsMenu.MusicKey, volume));
+            CreateSources(sources);
+            CreateSources(outgoing);
+            if (defaultTrack) ChangeMusic(defaultTrack);
+        }
+
+        internal void RestoreMenuMusic()
+        {
+            if (defaultTrack) ChangeMusic(defaultTrack);
+            SetMusicVolume(1f);
+        }
+
+        private void CreateSources(AudioSource[] pair)
+        {
+            for (int i = 0; i < pair.Length; i++)
             {
                 var source = gameObject.AddComponent<AudioSource>();
                 source.playOnAwake = false;
                 source.spatialBlend = 0;
-                source.volume = volume;
-                sources[i] = source;
+                source.volume = UserVolume;
+                pair[i] = source;
             }
-            if (defaultTrack) ChangeMusic(defaultTrack);
         }
 
         public void ChangeMusic(MusicTrack track)
@@ -47,10 +68,11 @@ namespace Game031
                 return;
             }
 
-            StopMusic();
+            FadeOut(Duration);
             if (originalClip != track.clip || loopStart != start || loopEnd != end)
             {
-                if (smoothedClip) Destroy(smoothedClip);
+                if (outgoingGain > 0) outgoingCopy = smoothedClip;
+                else if (smoothedClip) Destroy(smoothedClip);
                 originalClip = track.clip;
                 smoothedClip = SmoothLoopEnd(originalClip, start, end);
             }
@@ -98,13 +120,14 @@ namespace Game031
 
         private void OnDestroy()
         {
+            if (outgoingCopy) Destroy(outgoingCopy);
             if (smoothedClip) Destroy(smoothedClip);
         }
 
         public void PlayMusic()
         {
             if (!CurrentTrack) return;
-            StopMusic();
+            FadeOut(Duration);
             StartTrack();
         }
 
@@ -121,29 +144,88 @@ namespace Game031
                 return;
             }
 #endif
-            Begin(0);
+            Begin(0, Duration);
         }
 
-        public void StopMusic()
+        public void SetMusicFadeSeconds(float seconds) => fadeSeconds = Mathf.Max(0, seconds);
+
+        private float Duration
+        {
+            get
+            {
+#if UNITY_EDITOR
+                if (testLoop || previewEnd > 0) return 0;
+#endif
+                return fadeSeconds;
+            }
+        }
+
+        private void ClearOutgoing()
+        {
+            foreach (var source in outgoing)
+            {
+                source.Stop();
+                source.clip = null;
+            }
+            if (outgoingCopy) Destroy(outgoingCopy);
+            outgoingCopy = null;
+            outgoingGain = 0;
+        }
+
+        private void FadeOut(float duration)
+        {
+            if (!IsPlaying) return;
+
+            ClearOutgoing();
+            if (duration > 0 && gain > 0)
+            {
+                // Keep both scheduled voices alive if a fade straddles a loop boundary.
+                (sources, outgoing) = (outgoing, sources);
+                outgoingGain = gain;
+                foreach (var source in sources)
+                {
+                    source.clip = outgoing[0].clip;
+                    source.loop = nativeLoop;
+                }
+                fadeStart = AudioSettings.dspTime;
+                fadeDuration = duration;
+            }
+            StopCurrent();
+        }
+
+        private void StopCurrent()
         {
 #if UNITY_EDITOR
             previewEnd = 0;
 #endif
             foreach (var source in sources) source.Stop();
             IsPlaying = IsPaused = false;
+            gain = 0;
+        }
+
+        public void StopMusic()
+        {
+            FadeOut(Duration);
+            IsPaused = false;
+            if (Duration <= 0) ClearOutgoing();
         }
 
         public void PauseMusic()
         {
             if (!IsPlaying) return;
-            // Cancel both scheduled voices; leaving the queued one alive would restart the loop.
-            pausedSample = SampleAt(AudioSettings.dspTime);
-            StopMusic();
+            pausedSample = SampleAt(AudioSettings.dspTime + (gain > 0 ? Duration : 0));
+            FadeOut(Duration);
             IsPaused = true;
         }
 
         public void ResumeMusic()
         {
+            if (!IsPaused) return;
+            if (outgoingGain > 0)
+            {
+                pausedSample = SampleAt(Math.Min(AudioSettings.dspTime, fadeStart + fadeDuration));
+                ClearOutgoing();
+            }
 #if UNITY_EDITOR
             if (IsPaused && testLoop)
             {
@@ -151,28 +233,49 @@ namespace Game031
                 return;
             }
 #endif
-            if (IsPaused) Begin(pausedSample);
+            if (IsPaused) Begin(pausedSample, Duration);
         }
 
         public void SetMusicVolume(float value)
         {
-            volume = Mathf.Clamp01(value);
-            foreach (var source in sources) source.volume = volume;
+            sceneVolume = Mathf.Clamp01(value);
+            UpdateFade();
+        }
+
+        internal void SetUserVolume(float value)
+        {
+            UserVolume = Mathf.Clamp01(value);
+            UpdateFade();
+        }
+
+        private void UpdateFade()
+        {
+            float t = fadeDuration <= 0 ? 1f :
+                Mathf.SmoothStep(0, 1, (float)(AudioSettings.dspTime - fadeStart) / fadeDuration);
+            gain = IsPlaying ? t : 0;
+            float level = UserVolume * sceneVolume;
+            foreach (var source in sources) source.volume = level * gain;
+            if (outgoingGain <= 0) return;
+            foreach (var source in outgoing) source.volume = level * outgoingGain * (1 - t);
+            if (t >= 1) ClearOutgoing();
         }
 
         private int SampleAt(double time)
         {
-            long sample = firstSample + (long)(Math.Max(0, time - startTime) * sources[0].clip.frequency);
+            long sample = firstSample + (long)(Math.Max(0, time - startTime) * CurrentTrack.clip.frequency);
             return sample < loopEnd ? (int)sample : loopStart + (int)((sample - loopEnd) % (loopEnd - loopStart));
         }
 
-        private void Begin(int sample)
+        private void Begin(int sample, float duration = 0)
         {
             IsPaused = false;
             IsPlaying = true;
             firstSample = sample;
             active = 0;
             startTime = AudioSettings.dspTime + 0.05;
+            fadeStart = startTime;
+            fadeDuration = duration;
+            UpdateFade();
             boundary = startTime + (loopEnd - sample) / (double)sources[0].clip.frequency;
             sources[0].timeSamples = sample;
             sources[0].PlayScheduled(startTime);
@@ -190,12 +293,14 @@ namespace Game031
 
         private void Update()
         {
+            if (outgoingGain > 0 || (IsPlaying && gain < 1)) UpdateFade();
 #if UNITY_EDITOR
             if (IsPlaying && (testLoop != (previewEnd > 0) ||
                               (testLoop && AudioSettings.dspTime >= previewEnd)))
             {
                 // Re-read edited loop points for every audition.
-                StopMusic();
+                StopCurrent();
+                ClearOutgoing();
                 ChangeMusic(CurrentTrack);
                 return;
             }
@@ -208,7 +313,7 @@ namespace Game031
             if (now >= boundary + loopDuration)
             {
                 int sample = SampleAt(now);
-                StopMusic();
+                StopCurrent();
                 Begin(sample);
                 return;
             }

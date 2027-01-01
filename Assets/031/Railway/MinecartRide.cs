@@ -17,6 +17,18 @@ namespace Game031
         [SerializeField] Transform[] wheels;
         [SerializeField] Sprite[] idle;
         [SerializeField] Sprite[] airborne;
+        [Header("Audio")]
+        [SerializeField] AudioClip jumpSound;
+        [SerializeField] AudioClip landingSound;
+        AudioSource rideAudio;
+
+        void PlayRideSound(AudioClip clip)
+        {
+            if (!clip) return;
+            if (!rideAudio) rideAudio = gameObject.AddComponent<AudioSource>();
+            rideAudio.PlayOneShot(clip, GameManager.instance.globalSFXVolume);
+        }
+
         [Header("Ride")]
         [SerializeField, Min(1)] float speed = 7.5f;
         [SerializeField, Min(1)] float jumpSpeed = 15.58f;
@@ -214,6 +226,7 @@ namespace Game031
             float x = contact.x + dx;
             float previousVertical = vertical;
             vertical = jump.Step(vertical, grounded, held, dt, .095f, jumpSpeed, .52f);
+            if (vertical > 0 && previousVertical <= 0) PlayRideSound(jumpSound);
             bool rolling = grounded && vertical <= 0;
             vertical -= gravity * dt;
             float y = contact.y + vertical * dt;
@@ -221,7 +234,11 @@ namespace Game031
             grounded = TryLand(contact, dx, y, rolling, out var hit);
             if (grounded)
             {
-                if (!rolling) bounce = .14f;
+                if (!rolling)
+                {
+                    bounce = .14f;
+                    PlayRideSound(landingSound);
+                }
                 vertical = 0;
                 y = hit.point.y;
             }

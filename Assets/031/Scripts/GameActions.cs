@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace Game031
 {
@@ -15,6 +15,7 @@ namespace Game031
         public void PauseMusic() => GameManager.instance.Music.PauseMusic();
         public void ResumeMusic() => GameManager.instance.Music.ResumeMusic();
         public void StopMusic() => GameManager.instance.Music.StopMusic();
+        public void SetMusicFadeSeconds(float seconds) => GameManager.instance.Music.SetMusicFadeSeconds(seconds);
         public void SetMusicVolume(float volume) => GameManager.instance.Music.SetMusicVolume(volume);
     }
 }

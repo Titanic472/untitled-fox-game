@@ -55268,6 +55268,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60dd385acd140c54cb2851aa09afe6ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game031.MinecartRide
+  jumpSound: {fileID: 8300000, guid: 2df91b09edff4e1c9b92ea32ce254bfe, type: 3}
+  landingSound: {fileID: 8300000, guid: 838379a885db4ad38bd94c459b6462b0, type: 3}
   player: {fileID: 315990217}
   interaction: {fileID: 519160704}
   warning: {fileID: 712423412}
@@ -56334,6 +56336,10 @@ PrefabInstance:
     - target: {fileID: 2936834343604063619, guid: 956249fe07c9a14428bcb25fb64f229c, type: 3}
       propertyPath: m_Name
       value: Geyser Wide
+      objectReference: {fileID: 0}
+    - target: {fileID: 5823104837030137399, guid: 956249fe07c9a14428bcb25fb64f229c, type: 3}
+      propertyPath: eruptionVolume
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 5823104837030137399, guid: 956249fe07c9a14428bcb25fb64f229c, type: 3}
       propertyPath: range

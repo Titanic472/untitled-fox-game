@@ -92,6 +92,12 @@ namespace Game031
             geyser.Erupt();
         }
 
+        void Update()
+        {
+            if (AtRest && rumble >= 0)
+                geyser.RumbleSound(Mathf.SmoothStep(0f, .55f, (Time.time - rumble) / rumbleDuration));
+        }
+
         void LateUpdate()
         {
             if (!landed) return;

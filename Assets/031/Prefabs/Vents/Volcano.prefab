@@ -4991,6 +4991,9 @@ MonoBehaviour:
   fluid: 1
   streamStyle: 1
   stream: {fileID: 184129460704834593}
+  eruptionSound: {fileID: 8300000, guid: 777a86a14a01455ea0236c951a621227, type: 3}
+  flowSound: {fileID: 8300000, guid: 78e499e445bc4d1eb0aedae23b5ca3c1, type: 3}
+  eruptionVolume: 0.5
   range: 3.5
   duration: 1.8
   riseTime: 0

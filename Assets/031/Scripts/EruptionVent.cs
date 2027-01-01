@@ -15,6 +15,12 @@ namespace Game031
         [SerializeField] private StreamStyle streamStyle = StreamStyle.LooseParticles;
         [SerializeField] private ParticleSystem stream;
 
+        [SerializeField] private AudioClip eruptionSound;
+        [SerializeField, Range(0f, 1f)] private float eruptionVolume = 0.9f;
+        [SerializeField] private AudioClip flowSound;
+        private AudioSource eruptionSource;
+        private AmbientLoop flow;
+
         [Header("Eruption")]
         [Tooltip("Length from the mouth along local +Y, in tiles at unit scale.")]
         [SerializeField, Min(0.01f)] private float range = 5f;
@@ -78,6 +84,7 @@ namespace Game031
 
         private void OnDisable()
         {
+            if (eruptionSource) eruptionSource.Stop();
             active = false;
             if (platform) platform.localPosition = Vector3.up * mouthY;
             if (hitbox) hitbox.enabled = false;
@@ -95,10 +102,57 @@ namespace Game031
         {
             if (!Application.IsPlaying(gameObject) || !isActiveAndEnabled || particles == null) return;
             if (platform && active) return;
+            if (cooldown > 0 && eruptionSound)
+            {
+                if (!eruptionSource) eruptionSource = gameObject.AddComponent<AudioSource>();
+                eruptionSource.clip = eruptionSound;
+                eruptionSource.volume = VentVolume();
+                eruptionSource.Play();
+            }
             active = true;
             pressureRising = riseTime > 0f;
             elapsed = 0f;
             SetLength(riseTime > 0f ? 0f : range);
+        }
+
+        private float VentVolume()
+        {
+            var camera = Camera.main;
+            Vector2 origin = Mouth;
+            if (active && fluid == Fluid.Water && camera)
+                origin.y = Mathf.Clamp(camera.transform.position.y, origin.y, StreamTip.y);
+            float distance = camera ? Vector2.Distance(origin, camera.transform.position) : 0f;
+            float sfx = GameManager.instance ? GameManager.instance.globalSFXVolume : 1f;
+            return eruptionVolume * sfx * (1f - Mathf.InverseLerp(4f, 18f, distance));
+        }
+
+        private void Update()
+        {
+            if (!active && (!eruptionSource || !eruptionSource.isPlaying)) return;
+
+            float volume = VentVolume();
+            // Equal-power crossfade: the shared loop has an independent playback phase.
+            float age = elapsed + Mathf.Clamp(Time.time - Time.fixedTime, 0f, Time.fixedDeltaTime);
+            float blend = cooldown > 0 && eruptionSound && flowSound
+                ? Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.87f, 1.29f, age)) : 1f;
+            float angle = blend * Mathf.PI * 0.5f;
+            if (eruptionSource && eruptionSource.isPlaying)
+            {
+                float target = active && cooldown > 0 && Time.timeScale > 0
+                    ? volume * (flowSound ? Mathf.Max(0f, Mathf.Cos(angle)) : 1f) : 0f;
+                eruptionSource.volume = Mathf.MoveTowards(eruptionSource.volume, target, 12f * Time.unscaledDeltaTime);
+                if (eruptionSource.volume == 0 && (!active || blend >= 1f && flowSound)) eruptionSource.Stop();
+            }
+            if (active) RequestFlow(volume * Mathf.Sin(angle));
+        }
+
+        internal void RumbleSound(float strength) => RequestFlow(VentVolume() * Mathf.Clamp01(strength));
+
+        private void RequestFlow(float volume)
+        {
+            if (!flowSound || volume <= 0) return;
+            if (!flow) flow = AmbientLoop.ForScene(gameObject.scene, flowSound);
+            flow.RequestVolume(volume);
         }
 
         private void FixedUpdate()

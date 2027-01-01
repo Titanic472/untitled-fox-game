@@ -7,6 +7,7 @@ namespace Game031
     {
         [SerializeField] private Canvas gameCanvas;
         [SerializeField] private Canvas pauseMenuCanvas;
+        [SerializeField] private TMP_Text pauseTime;
         [SerializeField] private Canvas levelCompletedCanvas;
         [SerializeField] private Canvas gameOverCanvas;
         [SerializeField] private TMP_Text completionTime;
@@ -30,9 +31,10 @@ namespace Game031
             gameOverCanvas.gameObject.SetActive(state == GameManager.GameState.GAME_OVER);
         }
 
-        internal void SetCompletionTime(int seconds)
-        {
-            completionTime.text = $"{seconds / 3600:00}:{seconds / 60 % 60:00}:{seconds % 60:00}";
-        }
+        private static string FormatTime(int seconds) =>
+            $"{seconds / 3600:00}:{seconds / 60 % 60:00}:{seconds % 60:00}";
+
+        internal void SetPauseTime(int seconds) => pauseTime.text = FormatTime(seconds);
+        internal void SetCompletionTime(int seconds) => completionTime.text = FormatTime(seconds);
     }
 }

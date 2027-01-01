@@ -1010,7 +1010,7 @@ Transform:
   m_GameObject: {fileID: 192965227}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13, y: -1.4021876, z: 0}
+  m_LocalPosition: {x: -12.75, y: -1.6, z: 0}
   m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3486,7 +3486,7 @@ Transform:
   m_GameObject: {fileID: 521699776}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 113.1, y: -3.4021876, z: 0}
+  m_LocalPosition: {x: 113.1, y: -3.67, z: 0}
   m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13463,7 +13463,7 @@ MonoBehaviour:
   promptOffset: {x: 0, y: 0}
   lines:
   - speaker: {fileID: 11400000, guid: 100c41f998dd489a98f826ebe72f570c, type: 2}
-    text: "Zrobi\u0142em ci mostek, \u017Ceby\u015B ju\u017C wi\u0119cej tam nie
+    text: "Zrobi\u0142am ci mostek, \u017Ceby\u015B ju\u017C wi\u0119cej tam nie
       wpad\u0142!"
 --- !u!212 &750683392
 SpriteRenderer:
@@ -18409,7 +18409,7 @@ Transform:
   m_GameObject: {fileID: 1469414450}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.929, y: -3.539, z: 0}
+  m_LocalPosition: {x: 12.929, y: -3.61, z: 0}
   m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18556,7 +18556,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[0].onExecute.m_PersistentCalls.m_Calls.Array.size
-      value: 5
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[1].onExecute.m_PersistentCalls.m_Calls.Array.size
@@ -18591,6 +18591,14 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[0].onExecute.m_PersistentCalls.m_Calls.Array.data[5].m_Mode
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[0].onExecute.m_PersistentCalls.m_Calls.Array.data[6].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[1].onExecute.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 4
       objectReference: {fileID: 0}
@@ -18620,6 +18628,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[4].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[5].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[6].m_Mode
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
@@ -18663,6 +18679,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1807043911}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[0].onExecute.m_PersistentCalls.m_Calls.Array.data[5].m_Target
+      value: 
+      objectReference: {fileID: 1021228374}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[0].onExecute.m_PersistentCalls.m_Calls.Array.data[6].m_Target
+      value: 
+      objectReference: {fileID: 1021228374}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[1].onExecute.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 138806410}
@@ -18692,6 +18716,14 @@ PrefabInstance:
       objectReference: {fileID: 1789404002}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[4].m_Target
+      value: 
+      objectReference: {fileID: 1807043911}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[5].m_Target
+      value: 
+      objectReference: {fileID: 1021228374}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[6].m_Target
       value: 
       objectReference: {fileID: 1807043911}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
@@ -18735,6 +18767,14 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[0].onExecute.m_PersistentCalls.m_Calls.Array.data[5].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[0].onExecute.m_PersistentCalls.m_Calls.Array.data[6].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[1].onExecute.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
@@ -18764,6 +18804,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[4].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[5].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[6].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
@@ -18807,6 +18855,14 @@ PrefabInstance:
       value: PlaySound
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[0].onExecute.m_PersistentCalls.m_Calls.Array.data[5].m_MethodName
+      value: SetMusicFadeSeconds
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[0].onExecute.m_PersistentCalls.m_Calls.Array.data[6].m_MethodName
+      value: PauseMusic
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[1].onExecute.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Shake
       objectReference: {fileID: 0}
@@ -18836,6 +18892,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[4].m_MethodName
+      value: PlaySound
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[5].m_MethodName
+      value: ChangeMusic
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[6].m_MethodName
       value: PlaySound
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
@@ -18879,6 +18943,14 @@ PrefabInstance:
       value: Game031.SoundPlayer, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[0].onExecute.m_PersistentCalls.m_Calls.Array.data[5].m_TargetAssemblyTypeName
+      value: Game031.GameActions, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[0].onExecute.m_PersistentCalls.m_Calls.Array.data[6].m_TargetAssemblyTypeName
+      value: Game031.GameActions, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[1].onExecute.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: Game031.CameraShake, Assembly-CSharp
       objectReference: {fileID: 0}
@@ -18908,6 +18980,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[4].m_TargetAssemblyTypeName
+      value: Game031.SoundPlayer, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[5].m_TargetAssemblyTypeName
+      value: Game031.GameActions, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[6].m_TargetAssemblyTypeName
       value: Game031.SoundPlayer, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
@@ -18963,6 +19043,14 @@ PrefabInstance:
       value: 0.08
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[0].onExecute.m_PersistentCalls.m_Calls.Array.data[5].m_Arguments.m_FloatArgument
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[0].onExecute.m_PersistentCalls.m_Calls.Array.data[6].m_Arguments.m_FloatArgument
+      value: 2.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[1].onExecute.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
       value: 0.16
       objectReference: {fileID: 0}
@@ -18987,11 +19075,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8300000, guid: 9d3a9c6e439768048b5c9bc6b4425376, type: 3}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[0].onExecute.m_PersistentCalls.m_Calls.Array.data[5].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[1].onExecute.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgument
       value: 
       objectReference: {fileID: 8300000, guid: 9d3a9c6e439768048b5c9bc6b4425376, type: 3}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[4].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 8300000, guid: e6bc0ac6bafd7724aafa900cdc838e98, type: 3}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[5].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 11400000, guid: fe9cc299188b4b74a9249cbf6aa1f0b1, type: 2}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[6].m_Arguments.m_ObjectArgument
       value: 
       objectReference: {fileID: 8300000, guid: e6bc0ac6bafd7724aafa900cdc838e98, type: 3}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
@@ -19009,6 +19109,14 @@ PrefabInstance:
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[0].onExecute.m_PersistentCalls.m_Calls.Array.data[4].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.AudioClip, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[0].onExecute.m_PersistentCalls.m_Calls.Array.data[5].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[0].onExecute.m_PersistentCalls.m_Calls.Array.data[6].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[1].onExecute.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -19032,6 +19140,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
       propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[4].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.AudioClip, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[5].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: Game031.MusicTrack, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}
+      propertyPath: eventsToRun.Array.data[2].onExecute.m_PersistentCalls.m_Calls.Array.data[6].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.AudioClip, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6245731305419639903, guid: e9b2789de7a6ff24d8daa807d42ad306, type: 3}

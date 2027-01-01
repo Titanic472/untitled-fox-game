@@ -14772,7 +14772,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2418784467168979733, guid: f7ff9374a4e5b8544897a809ec5dd8a0, type: 3}
       propertyPath: cooldown
-      value: 0
+      value: 0.001
       objectReference: {fileID: 0}
     - target: {fileID: 2418784467168979733, guid: f7ff9374a4e5b8544897a809ec5dd8a0, type: 3}
       propertyPath: duration
@@ -22748,7 +22748,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2418784467168979733, guid: f7ff9374a4e5b8544897a809ec5dd8a0, type: 3}
       propertyPath: cooldown
-      value: 0
+      value: 0.001
       objectReference: {fileID: 0}
     - target: {fileID: 2418784467168979733, guid: f7ff9374a4e5b8544897a809ec5dd8a0, type: 3}
       propertyPath: duration
@@ -24050,7 +24050,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2418784467168979733, guid: f7ff9374a4e5b8544897a809ec5dd8a0, type: 3}
       propertyPath: cooldown
-      value: 0
+      value: 0.001
       objectReference: {fileID: 0}
     - target: {fileID: 2418784467168979733, guid: f7ff9374a4e5b8544897a809ec5dd8a0, type: 3}
       propertyPath: duration
@@ -25462,6 +25462,9 @@ MonoBehaviour:
   fluid: 0
   streamStyle: 1
   stream: {fileID: 9182605870712707356}
+  eruptionSound: {fileID: 8300000, guid: 777a86a14a01455ea0236c951a621227, type: 3}
+  eruptionVolume: 0.5
+  flowSound: {fileID: 8300000, guid: 78e499e445bc4d1eb0aedae23b5ca3c1, type: 3}
   range: 6.5
   duration: 2
   riseTime: 1
